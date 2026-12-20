@@ -1,0 +1,19 @@
+# Render Blueprint for the TripSplit API.
+# Create a Blueprint from this file, or copy these settings into a manual
+# Web Service. Set the two secret values in the Render dashboard.
+services:
+  - type: web
+    name: tripsplit-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.1
+      - key: DATABASE_URL
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
